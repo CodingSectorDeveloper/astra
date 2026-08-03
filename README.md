@@ -54,6 +54,7 @@ uvicorn main:app --reload
 Open http://localhost:8000 in your browser.
 
 🧠 How It Works
+
 User types a math problem
 
 LLM generates SymPy code
@@ -65,6 +66,7 @@ Result is returned with LaTeX formatting
 For complex problems, the system falls back to LLM explanation.
 
 📝 Why I Built This
+
 I wanted a local AI assistant that doesn't send data to the cloud. It's also how I learned:
 
 FastAPI and streaming
@@ -78,9 +80,11 @@ LaTeX and MathJax
 OCR for formula extraction
 
 🤝 Contributing
+
 This is a personal project, but feel free to open issues or fork it.
 
 ⚠️ Disclaimer
+
 Astra is a learning project. It's not a replacement for a tutor or ChatGPT. Always verify answers manually.
 
 - The 7B model running on my laptop is not smart enough for complex problems.
