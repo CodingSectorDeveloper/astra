@@ -11,6 +11,3 @@ env/
 
 *.db
 *.sqlite
-
-latex-test/
-test-design/

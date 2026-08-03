@@ -303,8 +303,6 @@ form.addEventListener("submit", async (e) => {
     );
     if (window.MathJax && streamingBody) {
       MathJax.typesetPromise([streamingBody])
-        .then(() => console.log("Math rendered"))
-        .catch((err) => console.log("MathJax error:", err));
     }
   } else {
     try {
@@ -313,8 +311,6 @@ form.addEventListener("submit", async (e) => {
 
       if (window.MathJax && streamingBody) {
         MathJax.typesetPromise([streamingBody])
-          .then(() => console.log("Math rendered"))
-          .catch((err) => console.log("MathJax error:", err));
       }
     } catch (e) {
       // If JSON parse fails, treat as stream
@@ -344,8 +340,6 @@ form.addEventListener("submit", async (e) => {
       }
       if (window.MathJax && streamingBody) {
         MathJax.typeset([streamingBody])
-          .then(() => console.log("Math rendered"))
-          .catch((err) => console.log("MathJax error:", err));
       }
     }
   }
@@ -377,8 +371,6 @@ document.addEventListener("click", async (e) => {
     stepsDiv.innerHTML = data.steps;
     if (window.MathJax && stepsDiv) {
       MathJax.typesetPromise([stepsDiv])
-        .then(() => console.log("Math rendered"))
-        .catch((err) => console.log("MathJax error:", err));
     }
     button.remove();
   }

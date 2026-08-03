@@ -9,13 +9,9 @@ async function ocrOutput(imageFile) {
             method: "POST",
             body: formdata
         });
-        console.log("AFTER DATA")
 
         const data = await response.text()
-        console.log(data)
         const fixedLatex = data.replace(/\\\\/g, '\\').replaceAll('"', ' ')
-        console.log(fixedLatex)
-        console.log("DATA: ", fixedLatex)
 
         if(data){
             return fixedLatex;

@@ -10,8 +10,9 @@ document.getElementById("new-chat-btn").addEventListener("click", async (e) => {
   });
   const {session_id} = await response.json();
   localStorage.setItem("astra_session_id", session_id);
-  document.querySelector(".main").innerHTML = "";
+  document.querySelector(".chat-inner").innerHTML = "";
 
+  loadSessions();
 });
 
 //LOAD SESSIONS
@@ -20,6 +21,8 @@ async function loadSessions() {
   const response = await fetch("/get-sessions");
   const {sessions} = await response.json();
   const chatActive = false;
+
+  chatList.innerHTML = "";
 
   chatList.innerHTML += sessions.map(s => 
     `
@@ -60,46 +63,37 @@ async function loadSessions() {
 async function loadSessionForID(sessionId) {
   const response = await fetch(`/session/${sessionId}/messages`)
   const {messages} = await response.json();
-  console.log(messages)
 
   const chatWindow = document.querySelector(".chat-inner");
 
   const chatArea = document.querySelector(".chat-area");
   if (chatArea.classList.contains("chat-area-centered")){chatArea.classList.remove("chat-area-centered")};
 
-  console.log(chatWindow);
   chatWindow.innerHTML = "";
 
   for(let i=0; i < messages.length ; i+=2){
     const userMsg = messages[i];
     const astraMsg = messages[i+1];
-    console.log(userMsg, astraMsg);
 
     if(userMsg && userMsg.role == "user"){
       const msgdiv = createMessage(userMsg.content, "user")
-      console.log(msgdiv)
     }
 
     if(astraMsg && astraMsg.role == "astra"){
       const msgdiv = createMessage(astraMsg.content, "astra")
-      console.log(msgdiv)
     }
 
   }
   localStorage.setItem("astra_session_id", sessionId);
   if (window.MathJax) {
         MathJax.typesetPromise([chatWindow])
-          .then(() => console.log("Math rendered"))
-          .catch((err) => console.log("MathJax error:", err));
   }
 }
 
 
 async function deleteSessionID(sessionID) {
-  console.log("DELETING SESSION: ", sessionID)
   const response =  await fetch(`/session/${sessionID}/delete`);
   const code = await response.json()
-  console.log("DELETED")
   document.querySelector(`div  [data_session_id="${sessionID}"]`).remove()
 }
 
